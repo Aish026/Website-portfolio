@@ -1,5 +1,11 @@
 import './style.css';
 
+var link = h.querySelector('.card a');
+if (window.matchMedia('(hover: hover)').matches && link) {
+  if (link.target === '_blank') window.open(link.href, '_blank', 'noopener'); else location.hash = link.getAttribute('href');
+  return;
+}
+
 (function () {
   if (!document.getElementById('lead')) {
     var z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (x) {}
